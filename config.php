@@ -1,9 +1,11 @@
 <?php
-// تنظیمات دیتابیس
+// ===== تنظیمات دیتابیس =====
+// این اطلاعات را از هاستینگ یا MySQL خود دریافت کنید
+
 define('DB_HOST', 'localhost');
 define('DB_NAME', 'rmac_site');
 define('DB_USER', 'root');
-define('DB_PASS', '');
+define('DB_PASS', 'ali123'); // ⚠️ رمز عبور MySQL خود را اینجا وارد کنید
 define('DB_CHARSET', 'utf8mb4');
 
 // تنظیمات سایت
