@@ -1,78 +1,192 @@
-# راهنمای نصب سایت شرکت آینده کاسپین
+# RMAC Website & Management System
 
-## نیازمندی‌ها
-- PHP 7.4 یا بالاتر
-- MySQL 5.7 یا بالاتر
-- Apache/Nginx
+A PHP and MySQL-based website with an integrated administration panel for managing website content, services, portfolio projects, team members, messages, and general settings.
 
-## مراحل نصب
+## Features
 
-### 1. ساخت دیتابیس
-فایل `database.sql` را در MySQL اجرا کنید:
-```bash
-mysql -u root -p < database.sql
+### Public Website
+
+- Responsive website interface.
+- Services and portfolio presentation.
+- Team members section.
+- Contact and message functionality.
+
+### Admin Dashboard
+
+- Secure administrator login.
+- Dashboard overview and statistics.
+- Services management.
+- Portfolio management.
+- Team members management.
+- Contact messages management.
+- Website settings management.
+
+## Technologies Used
+
+- **Backend:** PHP
+- **Database:** MySQL
+- **Frontend:** HTML, CSS, JavaScript
+- **Local Development Environment:** XAMPP
+- **Database Management:** phpMyAdmin
+
+## Project Structure
+
+```text
+rmac/
+├── index.php
+├── config.php
+├── database.sql
+├── assets/
+│   ├── css/
+│   │   ├── style.css
+│   │   └── admin.css
+│   └── js/
+│       └── main.js
+├── includes/
+│   ├── header.php
+│   └── footer.php
+├── admin/
+│   ├── index.php
+│   ├── login.php
+│   ├── logout.php
+│   ├── dashboard.php
+│   ├── services.php
+│   ├── portfolio.php
+│   ├── team.php
+│   ├── messages.php
+│   ├── stats.php
+│   ├── settings.php
+│   └── includes/
+│       ├── admin_header.php
+│       └── admin_footer.php
+└── uploads/
 ```
 
-### 2. تنظیمات دیتابیس
-فایل `config.php` را ویرایش کنید و اطلاعات دیتابیس را وارد کنید:
+## Requirements
+
+- XAMPP
+- PHP with PDO MySQL support
+- MySQL or MariaDB
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+Open Command Prompt or PowerShell:
+
+```bash
+git clone https://github.com/ALI-MOUSA1/rmac_site.git
+```
+
+### 2. Move the Project into XAMPP
+
+Place the project inside:
+
+```text
+C:\xampp\htdocs\php\rmac
+```
+
+### 3. Start the Local Server
+
+1. Open the XAMPP Control Panel.
+2. Click **Start** next to Apache.
+3. Click **Start** next to MySQL.
+4. Make sure both services are running.
+
+No additional PHP server command is required when using XAMPP.
+
+### 4. Create the Database
+
+1. Open phpMyAdmin:
+
+   [http://localhost/phpmyadmin/](http://localhost/phpmyadmin/)
+
+2. Create a database named:
+
+   `rmac_site`
+
+3. Open the newly created database.
+
+4. Select the **Import** tab.
+
+5. Choose the `database.sql` file from the project folder.
+
+6. Click **Import** or **Go** to execute the SQL file.
+
+### 5. Configure the Database Connection
+
+Open `config.php` and configure your database settings according to your local MySQL installation.
+
+Example XAMPP configuration:
+
 ```php
 define('DB_HOST', 'localhost');
 define('DB_NAME', 'rmac_site');
 define('DB_USER', 'root');
-define('DB_PASS', 'YOUR_PASSWORD');
+define('DB_PASS', '');
+define('DB_PORT', '3307');
 ```
 
-### 3. تنظیمات آپلود
-مطمئن شوید پوشه `uploads/` قابل نوشتن است:
+**Note:** Port `3307` is used in the development environment described here. If your MySQL installation uses another port, update this value accordingly.
+
+Do not publish real database passwords or production credentials in a public repository.
+
+## Running the Website
+
+After starting Apache and MySQL, open:
+
+**Public Website**
+
+[http://localhost/php/rmac/](http://localhost/php/rmac/)
+
+**Admin Login Panel**
+
+[http://localhost/php/rmac/admin/](http://localhost/php/rmac/admin/)
+
+## Admin Panel Login
+
+Use the following local development credentials:
+
+| Field    | Value      |
+| -------- | ---------- |
+| Username | `admin`    |
+| Password | `admin123` |
+
+After successful login, you will be redirected to the administration dashboard.
+
+**Security recommendation:** Change the temporary password immediately. Never use these example credentials on a production server.
+
+## Git Commands
+
+To check changes:
+
 ```bash
-chmod 755 uploads/
+git status
 ```
 
-### 4. دسترسی به پنل مدیریت
-- آدرس: `http://yoursite.com/admin/`
-- نام کاربری: `admin`
-- رمز عبور: `admin123`
+To add the updated README:
 
-**مهم:** پس از اولین ورود، رمز عبور را تغییر دهید!
-
-## ساختار فایل‌ها
-
-```
-├── index.php              # صفحه اصلی سایت
-├── config.php             # تنظیمات دیتابیس
-├── database.sql           # ساختار دیتابیس
-├── assets/
-│   ├── css/
-│   │   ├── style.css      # استایل سایت
-│   │   └── admin.css      # استایل پنل مدیریت
-│   └── js/
-│       └── main.js        # اسکریپت‌های سایت
-├── includes/
-│   ├── header.php         # هدر سایت
-│   └── footer.php         # فوتر سایت
-├── admin/
-│   ├── index.php          # ریدایرکت به داشبورد
-│   ├── login.php          # صفحه ورود
-│   ├── logout.php         # خروج
-│   ├── dashboard.php      # داشبورد اصلی
-│   ├── services.php       # مدیریت خدمات
-│   ├── portfolio.php      # مدیریت نمونه کارها
-│   ├── team.php           # مدیریت تیم
-│   ├── messages.php       # مدیریت پیام‌ها
-│   ├── stats.php          # مدیریت آمار
-│   ├── settings.php       # تنظیمات سایت
-│   └── includes/
-│       ├── admin_header.php
-│       └── admin_footer.php
-└── uploads/               # پوشه آپلود تصاویر
+```bash
+git add README.md
 ```
 
-## امکانات پنل مدیریت
+To commit the changes:
 
-1. **داشبورد** - مشاهده آمار کلی
-2. **مدیریت خدمات** - افزودن/ویرایش/حذف خدمات
-3. **مدیریت نمونه کارها** - با آپلود تصویر
-4. **مدیریت تیم** - معرفی اعضای تیم
-5. **مدیریت پیام‌ها** - مشاهده پیام‌های تماس
-6. **مدیریت آمار** - تنظیم اعداد بخش آمار
-7. **تنظیمات سایت** - تغییر اطلاعات کلی و رمز عبور
+```bash
+git commit -m "docs: improve project README"
+```
+
+To push the changes to the remote repository:
+
+```bash
+git push origin master
+```
+
+## Project Repository
+
+GitHub: [https://github.com/ALI-MOUSA1/rmac_site](https://github.com/ALI-MOUSA1/rmac_site)
+
+---
+
+**RMAC Website & Management System**
+Developed using PHP, MySQL, HTML, CSS, and JavaScript.

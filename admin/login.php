@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($admin && password_verify($password, $admin['password'])) {
             $_SESSION['admin_id'] = $admin['id'];
             $_SESSION['admin_name'] = $admin['full_name'];
-            redirect('dashboard.php');
+            redirect('admin/dashboard.php');
         } else {
             $error = 'نام کاربری یا رمز عبور اشتباه است';
         }
